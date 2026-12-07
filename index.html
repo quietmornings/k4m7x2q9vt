@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A little something for you</title>
+<style>
+  :root{
+    --ink:#2a2024;
+    --muted:#8a7b81;
+    --rose:#c6545f;
+    --cream:#fdf7f4;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;min-height:100%}
+  body{
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    color:var(--ink);
+    background:
+      radial-gradient(120% 80% at 15% 0%, #fbe9e6 0%, rgba(251,233,230,0) 55%),
+      radial-gradient(110% 70% at 90% 10%, #fdf1dd 0%, rgba(253,241,221,0) 60%),
+      var(--cream);
+    min-height:100dvh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px 18px;
+    overflow-x:hidden;
+  }
+
+  /* floating hearts + balloons */
+  .sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .balloon{
+    position:absolute;bottom:-140px;width:46px;height:56px;border-radius:50% 50% 48% 48%;
+    opacity:.55;animation:rise linear infinite;
+  }
+  .balloon::after{
+    content:"";position:absolute;left:50%;top:100%;width:1px;height:52px;
+    background:linear-gradient(to bottom, rgba(140,120,120,.45), rgba(140,120,120,0));
+  }
+  .balloon.b1{left:6%;background:radial-gradient(circle at 32% 28%, #fff6f2, #f3cdc6 65%, #e7b7ae);animation-duration:22s;animation-delay:-6s}
+  .balloon.b2{left:78%;background:radial-gradient(circle at 32% 28%, #fffaf0, #f6e3bf 65%, #ecd0a4);animation-duration:27s;animation-delay:-14s;transform:scale(.85)}
+  .balloon.b3{left:46%;background:radial-gradient(circle at 32% 28%, #fff7f7, #f7d5da 65%, #eec2c9);animation-duration:31s;animation-delay:-20s;transform:scale(.7)}
+  .heart{
+    position:absolute;bottom:-40px;width:10px;height:10px;background:#e9b7b9;opacity:.5;
+    transform:rotate(45deg);animation:rise linear infinite;
+  }
+  .heart::before,.heart::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:inherit}
+  .heart::before{left:-5px}
+  .heart::after{top:-5px}
+  .heart.h1{left:22%;animation-duration:19s;animation-delay:-4s}
+  .heart.h2{left:64%;animation-duration:24s;animation-delay:-11s;transform:rotate(45deg) scale(.8)}
+  .heart.h3{left:88%;animation-duration:29s;animation-delay:-17s};transform:rotate(45deg) scale(.65)}
+  .heart.h4{left:12%;animation-duration:26s;animation-delay:-23s;transform:rotate(45deg) scale(.75)}
+  @keyframes rise{
+    0%{transform:translateY(0) rotate(0deg)}
+    100%{transform:translateY(-125vh) rotate(12deg)}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .balloon,.heart{animation:none;opacity:.35}
+  }
+
+  .card{
+    position:relative;z-index:1;
+    width:100%;max-width:430px;
+    background:rgba(255,255,255,.82);
+    backdrop-filter:blur(6px);
+    border:1px solid rgba(200,170,170,.35);
+    border-radius:22px;
+    padding:34px 24px 32px;
+    box-shadow:0 18px 50px -24px rgba(120,80,80,.45);
+    text-align:center;
+  }
+  .kicker{
+    font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;
+  }
+  h1{font-size:clamp(26px,7.4vw,34px);line-height:1.18;margin:0 0 18px;font-weight:400}
+  .name{color:var(--rose);display:block;font-size:clamp(34px,10vw,46px);margin-top:6px;font-style:italic}
+  p.lead{font-size:16px;line-height:1.65;margin:0 auto 14px;max-width:32ch;color:#4a3c41}
+  .sign{font-size:15px;color:var(--muted);margin-top:20px}
+
+  form{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+  input[type=password]{
+    width:100%;padding:15px 16px;font-size:17px;text-align:center;letter-spacing:.3em;
+    border-radius:12px;border:1px solid rgba(190,150,155,.6);background:#fffdfc;color:var(--ink);
+    font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    outline:none;
+  }
+  input[type=password]:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(198,84,95,.14)}
+  button{
+    width:100%;padding:15px 16px;border:0;border-radius:12px;cursor:pointer;
+    background:#3b2f33;color:#fff;font-size:16px;
+    font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  button:active{transform:translateY(1px)}
+  .err{min-height:20px;font-size:13.5px;color:#a24a52;margin:10px 0 0}
+  .hidden{display:none}
+  .reveal{animation:fade .9s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  footer{margin-top:26px;font-size:11px;color:#b4a4a8;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <span class="balloon b1"></span>
+  <span class="balloon b2"></span>
+  <span class="balloon b3"></span>
+  <span class="heart h1"></span>
+  <span class="heart h2"></span>
+  <span class="heart h3"></span>
+  <span class="heart h4"></span>
+</div>
+
+<main class="card">
+  <section id="lock">
+    <p class="kicker">A little something for you</p>
+    <h1>Enter the password</h1>
+    <form id="gate" autocomplete="off">
+      <input id="pw" type="password" inputmode="numeric" placeholder="••••" aria-label="Password" autofocus>
+      <button type="submit">Open</button>
+    </form>
+    <p class="err" id="err" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="wish" class="hidden">
+    <p class="kicker">Today is your day</p>
+    <h1>Happy Birthday,<span class="name">Aisha</span></h1>
+    <p class="lead">Aisha, my love.</p>
+    <p class="lead">You make my days lighter just by being in them, and I'm grateful for you more than I say.</p>
+    <p class="lead">I hope this year brings you everything you're quietly hoping for.</p>
+    <p class="sign">With all my love ❤</p>
+  </section>
+</main>
+
+<script>
+  // Change the password here. Only this one value matters.
+  var PASSWORD = "1012";
+
+  var lock = document.getElementById('lock');
+  var wish = document.getElementById('wish');
+  var form = document.getElementById('gate');
+  var pw = document.getElementById('pw');
+  var err = document.getElementById('err');
+
+  function check(value){
+    return value.replace(/\s+/g,'').toLowerCase() === PASSWORD.replace(/\s+/g,'').toLowerCase();
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (check(pw.value)) {
+      lock.classList.add('hidden');
+      wish.classList.remove('hidden');
+      wish.classList.add('reveal');
+      err.textContent = '';
+      window.scrollTo({top:0, behavior:'smooth'});
+    } else {
+      err.textContent = "That's not quite it. Try again.";
+      pw.value = '';
+      pw.focus();
+    }
+  });
+</script>
+</body>
+</html>
